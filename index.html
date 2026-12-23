@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://project.huangjin.online/fanqie-cli/">
 <style>
 @font-face{font-family:'JetBrains Mono';font-weight:400 700;font-display:swap;src:url(assets/fonts/jetbrains-mono.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{color-scheme:light;--bg:#fff;--ink:#241512;--dim:#6F5B56;--line:#EBDDD8;--soft:#FCF0EC;--accent:#C2330F;--mark:#F0502A;--cbg:#FBF4F1;--cink:#2B1814;--cline:#D9BFB6;--r:10px;--warn:#F0502A;--say:#FBE3DB;--sayink:#241512;--sans:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h1:700 44px/1.1 'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h2:700 29px/1.35 'Songti SC','STSong','Noto Serif SC','SimSun',Georgia,serif}
+:root{color-scheme:light;--bg:#F5F6F7;--ink:#222427;--dim:#666A70;--line:#E8E9EB;--soft:#FFF1E8;--accent:#C24100;--mark:#FF5F00;--cbg:#F7F7F8;--cink:#2A2C30;--cline:#CFD1D5;--r:10px;--warn:#FF5F00;--say:#FBE3DB;--sayink:#241512;--sans:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h1:700 42px/1.1 'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h2:600 23px/1.4 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:.28em}
@@ -66,37 +66,52 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:600}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 @media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.intro{padding-top:18px}.lead{font-size:18px}dl,.docs,.pair{grid-template-columns:minmax(0,1fr)}.id .logo{width:48px;height:48px}pre{padding:14px}.cb{flex-direction:column;align-items:stretch;gap:0}.copy{align-self:flex-end;margin:0 10px 10px}section{padding-top:36px}.bar{padding-top:16px;padding-bottom:16px}.bar nav{gap:14px}table{min-width:520px}.t2{min-width:0}}
 .wrap{max-width:960px}.intro{padding-bottom:0}.lead{max-width:40em}.cap{color:var(--dim);font-size:14px;line-height:1.6;margin:14px 0 0}
-.top{background:#FFF8F5;border-top:6px solid #E5391B;--line:#E9BDB1;padding-bottom:40px;margin-bottom:8px}
-.id .logo{border-radius:14px;border:1px solid #F0CFC5}
-.lead{font:400 23px/1.7 'Songti SC','STSong','Noto Serif SC','SimSun',Georgia,serif}
-.paper{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));grid-template-rows:repeat(2,auto);grid-auto-rows:0;overflow:hidden;margin-top:36px;border-left:1px solid #E88A74;border-top:1px solid #E88A74;background:#fff}
-.paper i{font-style:normal;border-right:1px solid #E88A74;overflow:hidden}
-.paper u{display:block;height:21px;border-bottom:1px solid #F3C4B8;font:10.5px/21px var(--mono);text-align:center;text-decoration:none;color:#A8604F}
-.paper b{display:grid;place-items:center;aspect-ratio:1;border-bottom:1px solid #E88A74;font:400 25px/1 'Songti SC','STSong','Noto Serif SC','SimSun',Georgia,serif;color:var(--ink)}
-.trip{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
-.trip li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px 32px;margin:0;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
-.trip q{font:400 20px/1.6 'Songti SC','STSong','Noto Serif SC','SimSun',Georgia,serif;quotes:"「" "」"}
-.trip code{display:inline-block;color:var(--accent);background:none;padding:0;font-size:15px;font-weight:700}
-.trip span.r{display:block;color:var(--dim);font-size:15px}
-.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;align-items:start;margin-top:30px}
+.id .logo{border-radius:14px;box-shadow:0 0 0 1px #E8E9EB}
+.said{display:inline-block;margin:32px 0 14px;padding:12px 22px;background:#fff;border:1.5px solid #FF5F00;border-radius:999px;line-height:1.5}
+.board,section{background:#fff;border-radius:12px;padding:32px 40px 34px;margin-top:16px}
+.board{margin-top:0}
+.board header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.board header h2{margin:0}
+.cmd{display:inline-block;background:#FFF1E8;color:#C24100;font-weight:700;font-size:13.5px;line-height:1.6;padding:7px 13px;border-radius:8px;overflow-wrap:anywhere}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:46px 112px minmax(0,1fr);gap:0 24px;align-items:center;margin:28px 0 0}
+.n{font:600 27px/1 var(--sans);color:#C98F3C;font-variant-numeric:tabular-nums}
+.cover{width:112px;height:156px;border-radius:5px;display:block;box-shadow:0 8px 20px #0000002b}
+.rank h3{margin:0;font-size:18px;font-weight:600}
+.rank p{margin:7px 0 0}
+.by,.meta{color:var(--dim);font-size:15px}
+.blurb{color:#4A4D52;font-size:15.5px;line-height:1.7}
+.meta span+span::before{content:"";display:inline-block;width:1px;height:.8em;background:#C6C8CC;margin:0 14px}
+.trip{list-style:none;padding:0;margin:6px 0 0}
+.trip li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;margin:0;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.trip li:last-child{border-bottom:0;padding-bottom:0}
+.trip .r{display:block;color:var(--dim);font-size:15px;margin-top:8px}
+.trip .q{font-size:17px}
+.read{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:center;margin-top:18px}
+.leaf{background:#FBF4E6;border-radius:10px;padding:26px 30px 28px}
+.leaf h3{margin:0 0 14px;font-size:20px}.leaf p{text-wrap:wrap;margin:0 0 10px;text-indent:2em;line-height:1.9}.leaf p:last-child{margin:0}
+.big{font:700 40px/1.2 var(--sans);color:#FF5F00;margin:0 0 4px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;align-items:start;margin-top:20px}
 .two figure{margin:0}.two h3{margin-top:0}
-.cb{border:1px solid var(--line)}
 .codes{list-style:none;padding:0;margin:12px 0 0}
 .codes li{display:flex;gap:16px;margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
 .codes b{font-family:var(--mono);color:var(--accent)}
-dt{font:700 20px/1.5 'Songti SC','STSong','Noto Serif SC','SimSun',Georgia,serif}
-@media(max-width:800px){.paper{grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(3,auto)}}
-@media(max-width:600px){h1{font-size:34px}.lead{font-size:20px}.paper{grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(4,auto)}.paper b{font-size:21px}.paper u{font-size:9.5px}.trip li,.two{grid-template-columns:minmax(0,1fr)}}
+pre.w{font-size:13px;padding-right:0}footer{margin-top:32px}
+@media(max-width:700px){.board,section{padding:22px 18px 24px;border-radius:10px}.wrap{padding-left:12px;padding-right:12px}.trip li,.two,.read{grid-template-columns:minmax(0,1fr)}h1{font-size:33px}
+.rank li{grid-template-columns:78px minmax(0,1fr);gap:0 16px;align-items:start;position:relative}.cover{width:78px;height:auto}.n{position:absolute;left:0;top:0;z-index:1;background:#C98F3C;color:#fff;font-size:14px;padding:5px 7px;border-radius:5px 0 5px 0}.meta span+span::before{margin:0 8px}.said{border-radius:20px;padding:11px 18px}}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap bar"><a href="https://huangjin.online/">huangjin.online</a><nav><a href="https://github.com/jinhuang712/fanqie-cli">GitHub</a></nav></div>
 <header class="wrap intro"><div class="id"><svg class="logo" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" fill="#fff"/><path d="M32 19.8C42.575 14.599999999999998 55.5 21.4 55.5 38.0C55.5 51.4 44.22 57 32 57C19.78 57 8.5 51.4 8.5 38.0C8.5 21.4 21.424999999999997 14.599999999999998 32 19.8Z" fill="#E5391B"/><path d="M32 20L32.00 7.80M32 20L21.43 13.90M32 20L21.43 26.10M32 20L32.00 32.20M32 20L42.57 26.10M32 20L42.57 13.90" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M32 20L32.00 8.80M32 20L22.30 14.40M32 20L22.30 25.60M32 20L32.00 31.20M32 20L41.70 25.60M32 20L41.70 14.40" stroke="#1E8F4E" stroke-width="3.9" stroke-linecap="round" fill="none"/></svg><h1>fanqie-cli</h1></div>
 <p class="lead">让 agent 替你逛番茄小说：查榜单、比简介、读正文。</p>
-<p class="facts"><span>非官方，仅供个人学习</span><span>在 macOS 上测试</span><span>AGPL-3.0</span></p></header><div class="wrap"><div class="paper" role="img" aria-label="番茄把常用字换成了自己的编码，直接抓取只有乱码。这里按字形逐个还原。"><i><u></u><b>番</b></i><i><u></u><b>茄</b></i><i><u>E48D</u><b>把</b></i><i><u>E435</u><b>常</b></i><i><u>E4B2</u><b>用</b></i><i><u>E535</u><b>字</b></i><i><u>E400</u><b>换</b></i><i><u>E40D</u><b>成</b></i><i><u>E4FA</u><b>了</b></i><i><u>E418</u><b>自</b></i><i><u>E4A3</u><b>己</b></i><i><u>E512</u><b>的</b></i><i><u>E405</u><b>编</b></i><i><u>E4EB</u><b>码</b></i><i><u></u><b>，</b></i><i><u>E455</u><b>直</b></i><i><u>E3FB</u><b>接</b></i><i><u></u><b>抓</b></i><i><u>E414</u><b>取</b></i><i><u>E4C6</u><b>只</b></i><i><u>E4BE</u><b>有</b></i><i><u></u><b>乱</b></i><i><u>E4EB</u><b>码</b></i><i><u></u><b>。</b></i><i><u>E40B</u><b>这</b></i><i><u>E463</u><b>里</b></i><i><u>E416</u><b>按</b></i><i><u>E535</u><b>字</b></i><i><u>E502</u><b>形</b></i><i><u>E4C1</u><b>逐</b></i><i><u>E406</u><b>个</b></i><i><u>E509</u><b>还</b></i><i><u>E427</u><b>原</b></i><i><u></u><b>。</b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i><i><u></u><b></b></i></div><p class="cap">小字是番茄网页里的编码（示意），格子里是还原后的字。实测 19 本书共 190 章，没有一个乱码。</p></div></div>
+<p class="facts"><span>非官方，仅供个人学习</span><span>在 macOS 上测试</span><span>AGPL-3.0</span></p></header><div class="wrap"><p class="said">男频西方奇幻的榜单上现在有哪些书？</p><div class="board"><header><h2>男频阅读榜 · 西方奇幻</h2><code class="cmd">fanqie rank --category 西方奇幻</code></header><ol class="rank"><li><b class="n">01</b><svg class="cover" viewBox="0 0 112 156" role="img" aria-label="《终端法师》的封面"><path fill="#1B2350" d="M0 0h112v156H0z"/><path fill="#2C3A7D" d="M0 104L30 78L56 100L84 70L112 96V156H0z"/><path fill="#131938" d="M0 128L38 104L70 124L112 108V156H0z"/><circle cx="16" cy="18" r="1.6" fill="#FFE2A8"/><circle cx="40" cy="34" r="1" fill="#FFE2A8"/><circle cx="24" cy="52" r="1.2" fill="#FFE2A8"/><circle cx="58" cy="16" r="1.2" fill="#FFE2A8"/><circle cx="12" cy="84" r="1" fill="#FFE2A8"/><path fill="none" stroke="#FF8A3D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M20 104L38 118L20 132"/><path stroke="#FFD08A" stroke-width="7" stroke-linecap="round" d="M46 133H66"/><g font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif" font-weight="700" font-size="21" fill="#fff" text-anchor="middle"><text x="90" y="32">终</text><text x="90" y="57">端</text><text x="90" y="82">法</text><text x="90" y="107">师</text></g></svg><div><h3>终端法师：开局一行命令</h3><p class="by">光标不闪</p><p class="blurb">别人念咒要三分钟，他只敲一行字。直到那天，巨龙回复了他：permission denied。</p><p class="meta"><span>连载</span><span>62 万字</span><span>27.8 万人在读</span></p></div></li><li><b class="n">02</b><svg class="cover" viewBox="0 0 112 156" role="img" aria-label="《巨龙追更》的封面"><path fill="#7A1E12" d="M0 0h112v156H0z"/><path fill="#A62F18" d="M0 0h112v70L0 118z"/><circle cx="44" cy="62" r="32" fill="#FFC56B"/><path fill="#3A0D08" d="M44 58C36 46 22 40 4 42C12 50 14 58 14 66C20 62 25 63 28 70C32 66 37 67 40 76L38 92L44 104L50 92L48 76C51 67 56 66 60 70C63 63 68 62 74 66C74 58 76 50 84 42C66 40 52 46 44 58Z"/><path fill="#3A0D08" d="M40 60L37 48L44 52L51 48L48 60Z"/><path fill="#4E130B" d="M0 132L26 116L52 134L80 120L112 136V156H0z"/><g font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif" font-weight="700" font-size="21" fill="#fff" text-anchor="middle"><text x="94" y="34">巨</text><text x="94" y="59">龙</text><text x="94" y="84">追</text><text x="94" y="109">更</text></g></svg><div><h3>巨龙也要追更</h3><p class="by">九百岁的读者</p><p class="blurb">活了九百年的巨龙不抢公主，只抢更新。今晚，它飞到了作者的窗前。</p><p class="meta"><span>完结</span><span>118 万字</span><span>18.2 万人在读</span></p></div></li><li><b class="n">03</b><svg class="cover" viewBox="0 0 112 156" role="img" aria-label="《最后的番茄》的封面"><path fill="#24452F" d="M0 0h112v156H0z"/><circle cx="34" cy="34" r="15" fill="#E9F0C9"/><path fill="#16301F" d="M8 156V84H16V76H24V84H30V62H36V52H42V62H48V84H54V76H62V84H70V156Z"/><path fill="#FFC56B" d="M37 70h5v9h-5zM16 94h5v8h-5zM57 94h5v8h-5z"/><path fill="#F0461F" d="M39 116C52 109 66 117 66 132C66 145 54 152 39 152C24 152 12 145 12 132C12 117 26 109 39 116Z"/><path stroke="#6CC04A" stroke-width="4.500" stroke-linecap="round" d="M39 118V107M39 118L29 113M39 118L49 113M39 118L31 125M39 118L47 125"/><g font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif" font-weight="700" font-size="20" fill="#fff" text-anchor="middle"><text x="91" y="32">最</text><text x="91" y="56">后</text><text x="91" y="80">的</text><text x="91" y="104">番</text><text x="91" y="128">茄</text></g></svg><div><h3>魔王城的最后一颗番茄</h3><p class="by">种菜的勇者</p><p class="blurb">勇者一路杀进魔王城，只为一颗番茄。魔王说：你知道我种了几年吗？</p><p class="meta"><span>连载</span><span>45 万字</span><span>13.6 万人在读</span></p></div></li></ol></div><p class="cap">示例，这三本书都是编的。agent 收到的是同样内容的文字，每次 10 本。</p></div></div>
 <main class="wrap">
-<section><h2>你想看什么，直接说</h2>
-<ol class="trip"><li><q>男频西方奇幻的榜单上现在有哪些书？</q><div><code>fanqie rank --category 西方奇幻</code><span class="r">返回名次、书名、作者、字数和简介</span></div></li><li><q>找几本秦始皇穿越的小说，比较一下简介</q><div><code>fanqie search 秦始皇 穿越</code><span class="r">结果直接带简介，不用逐本再查</span></div></li><li><q>读这本书的前三章，分析开篇的节奏</q><div><code>fanqie read &lt;书id&gt; 1-3</code><span class="r">返回完整正文，一次最多 20 章</span></div></li></ol>
+<section><h2>还可以这样说</h2>
+<ol class="trip"><li><span class="q">找几本秦始皇穿越的小说，比较一下简介</span><div><code class="cmd">fanqie search 秦始皇 穿越</code><span class="r">结果直接带简介，不用逐本再查</span></div></li><li><span class="q">有没有一百到两百万字、已经完结的？</span><div><code class="cmd">fanqie library --status finished --words 100-200</code><span class="r">按分类、状态和字数筛选</span></div></li><li><span class="q">读这本书的前三章，分析开篇的节奏</span><div><code class="cmd">fanqie read &lt;书id&gt; 1-3</code><span class="r">返回完整正文，一次最多 20 章</span></div></li></ol>
+</section>
+<section><h2>读到的是正常的字</h2>
+<div class="read"><div class="leaf"><h3>第 1 章 开局一行命令</h3><p>林小满推开法师塔的门，里面没有水晶球，只有一块发光的黑屏。</p><p>屏幕上，一个小小的光标正在闪。</p><p>她犹豫了一下，敲下了第一个字。</p></div><div><p class="big">0 个乱码</p><p>实测 19 本书的前 10 章，共 190 章。</p><p>番茄把网页里的常用字换成了自己的编码，直接抓取只有乱码。fanqie-cli 按字形逐个还原。还原不了时会报错，不会把乱码交给 agent。</p></div></div>
 </section>
 <section><h2>安装</h2>
 <figure class="code"><div class="cb"><pre tabindex="0" class=w><code>curl -fsSL https://raw.githubusercontent.com/jinhuang712/fanqie-cli/main/install.sh | bash</code></pre><button class="copy" type="button">复制</button></div></figure>
@@ -104,21 +119,19 @@ dt{font:700 20px/1.5 'Songti SC','STSong','Noto Serif SC','SimSun',Georgia,serif
 </section>
 <section><h2>输出给 agent 看</h2>
 <p>每个值都带字段名，不用猜。需要交给脚本时，加 <code>--json</code>。</p>
-<div class="two"><figure class="code"><figcaption>榜单里的一本书（示例）</figcaption><div class="cb"><pre tabindex="0"><code>- 名次: 1
+<div class="two"><figure class="code"><figcaption>榜单里的一本书（示例，省略了几个字段）</figcaption><div class="cb"><pre tabindex="0"><code>- 名次: 1
   书id: 7000000000000000004
-  书名: 示例书名丁
-  作者: 示例作者丁
+  书名: 终端法师：开局一行命令
+  作者: 光标不闪
   状态: 连载
-  字数: 765737
+  字数: 620000
+  阅读量: 278000
   简介: |
-    这里是简介第一行……</code></pre></div></figure><div><h3>退出码说明出错的原因</h3><ul class="codes"><li><b>0</b><span>成功，包括没有结果</span></li><li><b>1</b><span>用法错误</span></li><li><b>2</b><span>网络失败或缺少浏览器</span></li><li><b>3</b><span>书、章节或分类不存在</span></li><li><b>4</b><span>需要登录或开通会员</span></li></ul></div></div>
-</section>
-<section><h2>能做什么</h2>
-<dl><div><dt>找书</dt><dd>关键词搜索，男频女频的阅读榜和新书榜，按分类、状态和字数筛选的分类库。</dd></div><div><dt>看书</dt><dd>书籍详情、目录和正文。读过的章节缓存 7 天，再读约 2 毫秒。</dd></div><div><dt>宁可失败，不给乱码</dt><dd>有字还原不了时，重新取两次，仍然不行就报错，不输出这一章。</dd></div><div><dt>直连官方站点</dt><dd>数据直接来自番茄小说，不经过第三方服务器。</dd></div></dl>
+    别人念咒要三分钟，他只敲一行字……</code></pre></div></figure><div><h3>退出码说明出错的原因</h3><ul class="codes"><li><b>0</b><span>成功，包括没有结果</span></li><li><b>1</b><span>用法错误</span></li><li><b>2</b><span>网络失败或缺少浏览器</span></li><li><b>3</b><span>书、章节或分类不存在</span></li><li><b>4</b><span>需要登录或开通会员</span></li></ul></div></div>
 </section>
 <section><h2>使用前请知道</h2>
 <aside class="note"><strong>这是非官方项目</strong>，与字节跳动、番茄小说没有任何关系，也未获得它们的认可。小说内容属于作者和平台，这个工具仅供个人学习和研究：不要批量抓取整本书，不要再分发原文，不要用于商业用途。请先阅读番茄小说的用户协议，后果自负。</aside>
-<ul><li>它不绕过登录和付费。前 10 章左右之外的章节，需要你的账号开通 SVIP。</li><li>没有书评和段评，部分出版书读不了。</li><li>番茄换新字形时，macOS 上会用系统的文字识别补认，约 10% 可能认错，并给出提示。</li><li>只在 macOS 上测试过。</li></ul>
+<ul><li>它不绕过登录和付费。前 10 章左右之外的章节，需要你的账号开通 SVIP。</li><li>数据直接来自番茄小说官方站点，不经过第三方服务器。读过的章节在本机缓存 7 天。</li><li>没有书评和段评，部分出版书读不了。</li><li>番茄换新字形时，macOS 上会用系统的文字识别补认，约 10% 可能认错，并给出提示。</li><li>只在 macOS 上测试过。</li></ul>
 </section>
 <section><h2>文档</h2>
 <ul class=docs><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/INSTALL.md">安装、升级、卸载</a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/FEATURES.md">功能说明</a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/CLI.md">命令参考</a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/GOALS.md">测量方法与结果</a></li></ul>

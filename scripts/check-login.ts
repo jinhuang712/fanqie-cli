@@ -5,7 +5,7 @@ import { currentUser } from "../src/auth.ts";
 import { FanqieError } from "../src/errors.ts";
 import { readRange } from "../src/read.ts";
 
-const BOOK = "7143038691944959011"; // 十日终焉：前 10 章免费，第 11 章起网页版要 SVIP
+const BOOK = "7143038691944959011"; // 前 10 章免费，第 11 章起网页版要 SVIP
 
 const user = await currentUser();
 if (!user) {

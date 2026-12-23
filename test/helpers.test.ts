@@ -43,7 +43,7 @@ test("parseNonNegative 与 parseEnum 校验参数", () => {
 });
 
 test("scalar：普通值不加引号，会让人读错的才加", () => {
-  expect(scalar("十日终焉")).toBe("十日终焉");
+  expect(scalar("示例书名甲")).toBe("示例书名甲");
   expect(scalar("7143038691944959011")).toBe("7143038691944959011");
   expect(scalar(320)).toBe("320");
   expect(scalar("第1章 示例章节")).toBe("第1章 示例章节");

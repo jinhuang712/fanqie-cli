@@ -11,7 +11,7 @@ import samples from "./samples.json" with { type: "json" };
 
 const CLI = join(import.meta.dir, "..", "src", "cli.ts");
 const live = Boolean(process.env.FANQIE_LIVE);
-const BOOK = "7143038691944959011"; // 十日终焉：前 10 章免费，第 11 章起要 SVIP
+const BOOK = "7143038691944959011"; // 前 10 章免费，第 11 章起要 SVIP
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 let cache: string;
@@ -63,14 +63,18 @@ describe.skipIf(!live)("G1 三类找书入口都能用", () => {
 
 describe.skipIf(!live)("G2 搜索命中目标书", () => {
   test("样本书名搜索，目标书进前 3 条的比例", async () => {
+    const { getBook } = await import("../src/book.ts");
     const { searchRelevance } = await import("../src/search.ts");
     let hit = 0;
     const missed: string[] = [];
-    for (const b of samples.books) {
+    for (const id of samples.books) {
+      // 仓库里只记 ID，书名现查
       // oxlint-disable-next-line no-await-in-loop
-      const { result } = await searchRelevance(b.title, 0);
-      if (result.books.slice(0, 3).some((x) => x.bookId === b.id)) hit++;
-      else missed.push(b.title);
+      const { book } = await getBook(id);
+      // oxlint-disable-next-line no-await-in-loop
+      const { result } = await searchRelevance(book.title, 0);
+      if (result.books.slice(0, 3).some((x) => x.bookId === id)) hit++;
+      else missed.push(id);
       // oxlint-disable-next-line no-await-in-loop
       await sleep(300);
     }
@@ -108,17 +112,11 @@ describe.skipIf(!live)("G3 输出无乱码", () => {
   }, 240_000);
 
   test("10 本样本书的前 3 章：正文没有私有区字符，长度正常", async () => {
-    // 出版书网页不提供，读不了，不在 G3 的样本里
-    const readable = samples.books
-      .filter((b) => (b as { readable?: boolean }).readable !== false)
-      .slice(0, 10);
-    for (const b of readable) {
+    for (const id of samples.books.slice(0, 10)) {
       // oxlint-disable-next-line no-await-in-loop
-      const r = await run("read", b.id, "1-3");
+      const r = await run("read", id, "1-3");
       if (r.code !== 0)
-        throw new Error(
-          `fanqie read ${b.id}（${b.title}）1-3 退出码 ${r.code}：${r.stderr.slice(0, 300)}`,
-        );
+        throw new Error(`fanqie read ${id} 1-3 退出码 ${r.code}：${r.stderr.slice(0, 300)}`);
       expect(countPua(r.stdout)).toBe(0);
       expect(r.stderr).not.toContain("警告");
       expect(r.stdout.match(/^# /gm)?.length).toBe(3);

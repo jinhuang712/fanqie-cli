@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-l="zh">
+<head>
+<meta charset="utf-8">
+<title>fanqie-cli</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="番茄小说命令行：搜索、榜单、分类库、书籍详情、目录、正文，给 agent 和脚本用。">
+<link rel="canonical" href="https://project.huangjin.online/fanqie-cli/">
+<link rel="icon" href="assets/icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="fanqie-cli">
+<meta property="og:description" content="番茄小说命令行：搜索、榜单、分类库、书籍详情、目录、正文，给 agent 和脚本用。">
+<meta property="og:url" content="https://project.huangjin.online/fanqie-cli/">
+<style>
+@font-face{font-family:'JetBrains Mono';font-weight:400 700;font-display:swap;src:url(assets/fonts/jetbrains-mono.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{color-scheme:light;--bg:#fff;--ink:#241512;--dim:#6F5B56;--line:#EADFDB;--soft:#FBF0EC;--accent:#C2330F;--mark:#F0502A;--cbg:#241512;--cink:#FBECE7;--cline:#5E443D;--r:10px;--warn:#F0502A;--say:#FBE3DB;--sayink:#241512;--sans:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h1:700 44px/1.1 'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h2:700 26px/1.35 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip}
+:root[data-l=zh] .en,:root[data-l=en] .zh{display:none}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:.28em}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;font-size:15px}
+.bar nav{display:flex;align-items:center;gap:20px}
+.lang{display:flex;border:1px solid var(--line);border-radius:var(--r)}
+.lang button{border:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:1;padding:9px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.intro{padding-top:40px;padding-bottom:16px}
+.id{display:flex;align-items:center;gap:18px}
+.id .logo{width:60px;height:60px;flex:none;border-radius:var(--r);display:block;object-fit:contain}
+h1{margin:0;font:var(--h1);letter-spacing:-.02em;overflow-wrap:anywhere}
+.lead{margin:22px 0 0;font-size:20px;line-height:1.65;text-wrap:pretty}
+.facts{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--dim);font-size:15px}
+section{padding:44px 0 0}
+h2{margin:0 0 14px;font:var(--h2);line-height:1.35}
+h3{margin:30px 0 8px;font-size:17px;line-height:1.5}
+p{margin:0 0 14px;text-wrap:pretty}
+.dim{color:var(--dim);font-size:15px}
+ul,ol{margin:0 0 16px;padding-left:1.3em}
+li{margin:6px 0}
+dl{margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 34px}
+dt{font-weight:700}
+dd{margin:2px 0 0;color:var(--dim)}
+code,pre,kbd{font-family:var(--mono)}
+:not(pre)>code{font-size:.9em;background:var(--soft);padding:.12em .36em;border-radius:4px;overflow-wrap:anywhere}
+figure{margin:18px 0}
+figcaption{color:var(--dim);font-size:14px;line-height:1.6;margin-top:8px}
+.cb{display:flex;align-items:flex-end;background:var(--cbg);color:var(--cink);border-radius:var(--r)}
+.code figcaption{margin:0 0 6px;color:inherit;font-weight:600}
+pre.w{white-space:pre-wrap;overflow-wrap:anywhere}
+.cb{gap:12px}
+pre{margin:0;flex:1;padding:16px 18px;font-size:14px;line-height:1.7;overflow-x:auto;tab-size:2}
+.copy{flex:none;margin:10px 10px 11px 0;white-space:nowrap;border:1px solid var(--cline);border-radius:var(--r);background:none;color:inherit;font:13px/1 var(--sans);padding:8px 10px;cursor:pointer}
+.copy:hover{background:var(--cink);color:var(--cbg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:14px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+td:first-child code{white-space:nowrap}
+th{font-weight:600;color:var(--dim);font-size:14px}
+.pic img{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.wide svg{min-width:640px;width:100%;height:auto;display:block}
+.wideimg img{min-width:660px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+details{margin:14px 0}summary{cursor:pointer;font-weight:600}
+.note{border:1.5px solid var(--warn);border-radius:var(--r);padding:14px 18px;margin:22px 0;font-size:15px}
+.say{list-style:none;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.say li{margin:0;background:var(--say);color:var(--sayink);border-radius:16px 16px 16px 4px;padding:9px 16px}
+.docs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 34px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+@media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.intro{padding-top:18px}.lead{font-size:18px}dl,.docs,.pair{grid-template-columns:minmax(0,1fr)}.id .logo{width:48px;height:48px}pre{padding:14px}.cb{flex-direction:column;align-items:stretch;gap:0}.copy{align-self:flex-end;margin:0 10px 10px}section{padding-top:36px}.bar{padding-top:16px;padding-bottom:16px}.bar nav{gap:14px}table{min-width:520px}.t2{min-width:0}}
+.top{background:#D93A14;color:#fff;--ink:#fff;--bg:#D93A14;--line:#F08A6F;--dim:#FFF0EB;--accent:#fff;--mark:#FFB59F;padding-bottom:26px}.id .logo{border-radius:14px}@media(max-width:600px){h1{font-size:34px}}</style>
+<script>
+{
+let l;try{l=localStorage.getItem('lang')}catch{}
+l=l||(/^zh/i.test(navigator.language)?'zh':'en');
+const r=document.documentElement;r.dataset.l=l;r.lang=l==='zh'?'zh-CN':'en';
+}
+</script>
+</head>
+<body>
+<div class="top"><div class="wrap bar"><a href="https://huangjin.online/">huangjin.online</a><nav><a href="https://github.com/jinhuang712/fanqie-cli">GitHub</a><div class="lang" role="group" aria-label="Language"><button data-set="zh" lang="zh-CN">中文</button><button data-set="en" lang="en">EN</button></div></nav></div>
+<header class="wrap intro"><div class="id"><svg class="logo" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" fill="#fff"/><path d="M32 19.8C42.575 14.599999999999998 55.5 21.4 55.5 38.0C55.5 51.4 44.22 57 32 57C19.78 57 8.5 51.4 8.5 38.0C8.5 21.4 21.424999999999997 14.599999999999998 32 19.8Z" fill="#E5391B"/><path d="M32 20L32.00 7.80M32 20L21.43 13.90M32 20L21.43 26.10M32 20L32.00 32.20M32 20L42.57 26.10M32 20L42.57 13.90" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M32 20L32.00 8.80M32 20L22.30 14.40M32 20L22.30 25.60M32 20L32.00 31.20M32 20L41.70 25.60M32 20L41.70 14.40" stroke="#1E8F4E" stroke-width="3.9" stroke-linecap="round" fill="none"/></svg><h1>fanqie-cli</h1></div>
+<p class="lead"><span class="zh">番茄小说命令行：搜索、榜单、分类库、书籍详情、目录、正文，给 agent 和脚本用。</span><span class="en">A command line for Fanqie Novel: search, rankings, category library, book details, contents and chapters, for agents and scripts.</span></p>
+<p class="facts"><span><span class="zh">非官方，仅供个人学习</span><span class="en">Unofficial, for personal study</span></span><span><span class="zh">在 macOS 上测试</span><span class="en">Tested on macOS</span></span><span>AGPL-3.0</span></p></header></div>
+<main class="wrap">
+<section><h2><span class="zh">让 agent 替你找书、读书</span><span class="en">Let the agent find and read</span></h2>
+<ul class="say"><li><span class="zh">男频西方奇幻的榜单上现在有哪些书？</span><span class="en">What is on the western fantasy ranking now?</span></li><li><span class="zh">找几本秦始皇穿越的小说，比较一下简介</span><span class="en">Find a few novels about time travel to Qin Shi Huang and compare the blurbs</span></li><li><span class="zh">读这本书的前三章，分析开篇的节奏</span><span class="en">Read the first three chapters of this book and study the pacing</span></li></ul>
+<p><span class="zh">安装时会一并装好 Claude Code skill，agent 知道什么时候用、怎么用。它会运行这样的命令：</span><span class="en">The installer adds a Claude Code skill, so the agent knows when and how to use it. It runs commands like these:</span></p>
+<figure class="code"><div class="cb"><pre tabindex="0"><code>fanqie rank --category 西方奇幻
+fanqie search 秦始皇 穿越
+fanqie read &lt;书id&gt; 1-3</code></pre><button class="copy" type="button"><span class="zh">复制</span><span class="en">Copy</span></button></div></figure>
+<p><span class="zh">搜索、榜单和分类库直接带简介，不用逐本再查。输出是带字段名的文本，也可以用 <code>--json</code>：</span><span class="en">Search, rankings and the library include the blurbs, so there is no second lookup. The output is text with field names, or JSON with <code>--json</code>:</span></p>
+<figure class="code"><figcaption><span class="zh">示例输出</span><span class="en">Sample output</span></figcaption><div class="cb"><pre tabindex="0"><code>- 名次: 1
+  书id: 7000000000000000004
+  书名: 示例书名丁
+  作者: 示例作者丁
+  状态: 连载
+  字数: 765737
+  简介: |
+    这里是简介第一行……</code></pre></div></figure>
+<h3><span class="zh">出错时，退出码说明原因</span><span class="en">An exit code says what went wrong</span></h3>
+<div class="scroll" tabindex="0"><table class="t2"><thead><tr><th><span class="zh">退出码</span><span class="en">Exit code</span></th><th><span class="zh">含义</span><span class="en">Meaning</span></th></tr></thead><tbody><tr><td>0</td><td><span class="zh">成功，包括没有结果</span><span class="en">Success, including no results</span></td></tr><tr><td>1</td><td><span class="zh">用法错误</span><span class="en">Wrong usage</span></td></tr><tr><td>2</td><td><span class="zh">网络失败或缺少浏览器</span><span class="en">Network failure or no browser</span></td></tr><tr><td>3</td><td><span class="zh">书、章节或分类不存在</span><span class="en">No such book, chapter or category</span></td></tr><tr><td>4</td><td><span class="zh">需要登录或开通会员</span><span class="en">Login or membership needed</span></td></tr></tbody></table></div>
+</section>
+<section><h2><span class="zh">安装</span><span class="en">Install</span></h2>
+<figure class="code"><div class="cb"><pre tabindex="0" class=w><code>curl -fsSL https://raw.githubusercontent.com/jinhuang712/fanqie-cli/main/install.sh | bash</code></pre><button class="copy" type="button"><span class="zh">复制</span><span class="en">Copy</span></button></div></figure>
+<p><span class="zh">需要 bun 1.4 以上。不用 sudo，不改 shell 配置。扫码登录和按最新、最热排序的搜索需要 Chrome 或 Edge。</span><span class="en">Needs bun 1.4 or later. No sudo, and your shell configuration stays as it is. Login and searches sorted by newest or hottest need Chrome or Edge.</span></p>
+</section>
+<section><h2><span class="zh">能做什么</span><span class="en">What it does</span></h2>
+<dl><div><dt><span class="zh">找书</span><span class="en">Find books</span></dt><dd><span class="zh">关键词搜索，男频女频的阅读榜和新书榜，按分类、状态和字数筛选的分类库。</span><span class="en">Keyword search, reading and new-book rankings, and a library filtered by category, status and length.</span></dd></div><div><dt><span class="zh">看书</span><span class="en">Read</span></dt><dd><span class="zh">书籍详情、目录和正文，一次最多 20 章。读过的章节缓存 7 天。</span><span class="en">Book details, contents and chapters, up to 20 at a time. Chapters are cached for 7 days.</span></dd></div><div><dt><span class="zh">不乱码</span><span class="en">Readable text</span></dt><dd><span class="zh">番茄用自定义字体加密文字，这里按字形还原。实测 190 章没有乱码。</span><span class="en">Fanqie scrambles text with custom fonts, and the tool restores it from the glyph shapes. 190 test chapters had no wrong characters.</span></dd></div><div><dt><span class="zh">直连官方站点</span><span class="en">Straight from the source</span></dt><dd><span class="zh">数据直接来自番茄小说，不经过第三方服务器。</span><span class="en">Data comes straight from Fanqie Novel, with no third-party server.</span></dd></div></dl>
+</section>
+<section><h2><span class="zh">使用前请知道</span><span class="en">Before you use it</span></h2>
+<aside class="note"><span class="zh"><strong>这是非官方项目</strong>，与字节跳动、番茄小说没有任何关系，也未获得它们的认可。小说内容属于作者和平台，这个工具仅供个人学习和研究：不要批量抓取整本书，不要再分发原文，不要用于商业用途。请先阅读番茄小说的用户协议，后果自负。</span><span class="en"><strong>This project is unofficial.</strong> It has no connection to ByteDance or Fanqie Novel and is not endorsed by them. The novels belong to their authors and the platform. Use the tool for personal study only: do not scrape whole books, redistribute the text or use it commercially. Read Fanqie’s terms first and use it at your own risk.</span></aside>
+<ul><li><span class="zh">它不绕过登录和付费。前 10 章左右之外的章节，需要你的账号开通 SVIP。</span><span class="en">It does not bypass login or payment. Beyond roughly the first 10 chapters, your account needs an SVIP membership.</span></li><li><span class="zh">没有书评和段评，部分出版书读不了。</span><span class="en">There are no reviews or comments, and some published books cannot be read.</span></li><li><span class="zh">番茄更换字体后，正文可能暂时读不了，要等字形表更新。</span><span class="en">When Fanqie changes its fonts, chapters may be unreadable until the glyph table is updated.</span></li><li><span class="zh">只在 macOS 上测试过。</span><span class="en">Tested on macOS only.</span></li></ul>
+</section>
+<section><h2><span class="zh">文档</span><span class="en">Docs</span></h2>
+<ul class=docs><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/INSTALL.md"><span class="zh">安装、升级、卸载</span><span class="en">Install, upgrade, uninstall</span></a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/FEATURES.md"><span class="zh">功能说明</span><span class="en">Features</span></a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/CLI.md"><span class="zh">命令参考</span><span class="en">Command reference</span></a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/GOALS.md"><span class="zh">测量方法与结果</span><span class="en">Measurements</span></a></li></ul>
+</section>
+</main>
+<div class="wrap"><footer><span><a href="https://github.com/jinhuang712/fanqie-cli">github.com/jinhuang712/fanqie-cli</a></span><span>AGPL-3.0-or-later</span></footer></div>
+<script>
+{
+const root=document.documentElement,btns=document.querySelectorAll('[data-set]');
+const show=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l))};
+btns.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.set);try{localStorage.setItem('lang',b.dataset.set)}catch{}}));
+show(root.dataset.l);
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+const code=b.parentElement.querySelector('code'),old=b.innerHTML;
+try{await navigator.clipboard.writeText(code.dataset.copy||code.textContent);b.textContent=root.dataset.l==='zh'?'已复制':'Copied'}
+catch{getSelection().selectAllChildren(code);b.textContent=root.dataset.l==='zh'?'已选中':'Selected'}
+setTimeout(()=>b.innerHTML=old,1500)}));
+}
+</script>
+</body>
+</html>

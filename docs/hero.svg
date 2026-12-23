@@ -23,10 +23,10 @@
     <g xml:space="preserve" font-family="Menlo, Monaco, monospace" font-size="17">
       <text x="28" y="76" fill="#ff8a5c">$ <tspan fill="#f7ebe3">fanqie rank --category 西方奇幻</tspan></text>
       <text x="28" y="116" fill="#8c7a72">- </text><text x="52" y="116" fill="#ffb18f">名次: </text><text x="112" y="116" fill="#f7ebe3">1</text>
-      <text x="52" y="144" fill="#ffb18f">书名: <tspan fill="#f7ebe3">人在诡异，靠第四天灾登顶至高</tspan></text>
-      <text x="52" y="172" fill="#ffb18f">作者: <tspan fill="#f7ebe3">我时糕手</tspan></text>
-      <text x="52" y="200" fill="#ffb18f">字数: <tspan fill="#f7ebe3">785404</tspan></text>
-      <text x="52" y="228" fill="#ffb18f">阅读量: <tspan fill="#f7ebe3">615435</tspan></text>
+      <text x="52" y="144" fill="#ffb18f">书名: <tspan fill="#f7ebe3">示例书名甲</tspan></text>
+      <text x="52" y="172" fill="#ffb18f">作者: <tspan fill="#f7ebe3">示例作者甲</tspan></text>
+      <text x="52" y="200" fill="#ffb18f">字数: <tspan fill="#f7ebe3">620000</tspan></text>
+      <text x="52" y="228" fill="#ffb18f">阅读量: <tspan fill="#f7ebe3">278000</tspan></text>
       <text x="28" y="268" fill="#8c7a72"># 默认类 YAML，--json 输出 JSON</text>
     </g>
   </g>

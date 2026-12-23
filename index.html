@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <title>fanqie-cli</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="让 agent 替你逛番茄小说：查榜单、比简介、读正文。">
+<meta name="description" content="让 AI 帮你逛番茄小说。查榜单、挑书、读正文，说一句话就行。">
 <link rel="canonical" href="https://project.huangjin.online/fanqie-cli/">
 <link rel="icon" href="assets/icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="fanqie-cli">
-<meta property="og:description" content="让 agent 替你逛番茄小说：查榜单、比简介、读正文。">
+<meta property="og:description" content="让 AI 帮你逛番茄小说。查榜单、挑书、读正文，说一句话就行。">
 <meta property="og:url" content="https://project.huangjin.online/fanqie-cli/">
 <style>
 @font-face{font-family:'JetBrains Mono';font-weight:400 700;font-display:swap;src:url(assets/fonts/jetbrains-mono.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{color-scheme:light;--bg:#F5F6F7;--ink:#222427;--dim:#666A70;--line:#E8E9EB;--soft:#FFF1E8;--accent:#C24100;--mark:#FF5F00;--cbg:#F7F7F8;--cink:#2A2C30;--cline:#CFD1D5;--r:10px;--warn:#FF5F00;--say:#FBE3DB;--sayink:#241512;--sans:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h1:700 42px/1.1 'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h2:600 23px/1.4 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
+:root{color-scheme:light;--bg:#F5F6F7;--ink:#222427;--dim:#666A70;--line:#E8E9EB;--soft:#FFF1E8;--accent:#C24100;--mark:#FF5F00;--cbg:#F7F7F8;--cink:#2A2C30;--cline:#CFD1D5;--r:10px;--warn:#FF5F00;--say:#FBE3DB;--sayink:#241512;--sans:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h1:700 42px/1.1 'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h2:600 23px/1.4 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--btn:#FF5F00;--btnink:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:.28em}
@@ -65,76 +65,57 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:600}
 .docs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 34px}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 @media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.intro{padding-top:18px}.lead{font-size:18px}dl,.docs,.pair{grid-template-columns:minmax(0,1fr)}.id .logo{width:48px;height:48px}pre{padding:14px}.cb{flex-direction:column;align-items:stretch;gap:0}.copy{align-self:flex-end;margin:0 10px 10px}section{padding-top:36px}.bar{padding-top:16px;padding-bottom:16px}.bar nav{gap:14px}table{min-width:520px}.t2{min-width:0}}
-.wrap{max-width:960px}.intro{padding-bottom:0}.lead{max-width:40em}.cap{color:var(--dim);font-size:14px;line-height:1.6;margin:14px 0 0}
+.wrap{max-width:960px}.intro{padding-top:44px;padding-bottom:0}.lead{max-width:34em;font-size:21px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.go a{padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid var(--btn);line-height:1.4}
+.go a:first-child{background:var(--btn);color:var(--btnink)}
+.go a:hover{filter:brightness(1.08);color:inherit}.go a:first-child:hover{color:var(--btnink)}
+.caps{list-style:none;padding:0;margin:0}
+.caps li{margin:0}.caps h3{margin:0;font-size:19px;line-height:1.45}.caps p{margin:5px 0 0;color:var(--dim);line-height:1.7}
+.start{counter-reset:s;list-style:none;padding:0;margin:0}
+.start>li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 14px;margin:0 0 24px}
+.start>li:last-child{margin-bottom:0}
+.start>li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--btn);color:var(--btnink);font:700 16px/32px var(--sans);text-align:center}
+.start h3{margin:2px 0 4px;font-size:18px}.start p{margin:0;color:var(--dim)}.start figure{margin:12px 0 0}
+pre.w{font-size:12.500px;letter-spacing:-.1px;padding-right:0}section>:last-child,section>.wrap>:last-child{margin-bottom:0}
+.dev p{color:var(--dim);font-size:15px}.dev h2{font-size:19px}.dev .docs{font-size:15px}
+@media(max-width:600px){.intro{padding-top:22px}.lead{font-size:18px}h1{font-size:33px}pre.w{padding-right:14px}}
+
 .id .logo{border-radius:14px;box-shadow:0 0 0 1px #E8E9EB}
-.said{display:inline-block;margin:32px 0 14px;padding:12px 22px;background:#fff;border:1.5px solid #FF5F00;border-radius:999px;line-height:1.5}
-.board,section{background:#fff;border-radius:12px;padding:32px 40px 34px;margin-top:16px}
-.board{margin-top:0}
-.board header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
-.board header h2{margin:0}
-.cmd{display:inline-block;background:#FFF1E8;color:#C24100;font-weight:700;font-size:13.5px;line-height:1.6;padding:7px 13px;border-radius:8px;overflow-wrap:anywhere}
-.rank{list-style:none;margin:0;padding:0}
-.rank li{display:grid;grid-template-columns:46px 112px minmax(0,1fr);gap:0 24px;align-items:center;margin:28px 0 0}
-.n{font:600 27px/1 var(--sans);color:#C98F3C;font-variant-numeric:tabular-nums}
-.cover{width:112px;height:156px;border-radius:5px;display:block;box-shadow:0 8px 20px #0000002b}
-.rank h3{margin:0;font-size:18px;font-weight:600}
-.rank p{margin:7px 0 0}
-.by,.meta{color:var(--dim);font-size:15px}
-.blurb{color:#4A4D52;font-size:15.5px;line-height:1.7}
-.meta span+span::before{content:"";display:inline-block;width:1px;height:.8em;background:#C6C8CC;margin:0 14px}
-.trip{list-style:none;padding:0;margin:6px 0 0}
-.trip li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px 32px;margin:0;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
-.trip li:last-child{border-bottom:0;padding-bottom:0}
-.trip .r{display:block;color:var(--dim);font-size:15px;margin-top:8px}
-.trip .q{font-size:17px}
-.read{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:center;margin-top:18px}
-.leaf{background:#FBF4E6;border-radius:10px;padding:26px 30px 28px}
-.leaf h3{margin:0 0 14px;font-size:20px}.leaf p{text-wrap:wrap;margin:0 0 10px;text-indent:2em;line-height:1.9}.leaf p:last-child{margin:0}
-.big{font:700 40px/1.2 var(--sans);color:#FF5F00;margin:0 0 4px}
-.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;align-items:start;margin-top:20px}
-.two figure{margin:0}.two h3{margin-top:0}
-.codes{list-style:none;padding:0;margin:12px 0 0}
-.codes li{display:flex;gap:16px;margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
-.codes b{font-family:var(--mono);color:var(--accent)}
-pre.w{font-size:13px;padding-right:0}footer{margin-top:32px}
-@media(max-width:700px){.board,section{padding:22px 18px 24px;border-radius:10px}.wrap{padding-left:12px;padding-right:12px}.trip li,.two,.read{grid-template-columns:minmax(0,1fr)}h1{font-size:33px}
-.rank li{grid-template-columns:78px minmax(0,1fr);gap:0 16px;align-items:start;position:relative}.cover{width:78px;height:auto}.n{position:absolute;left:0;top:0;z-index:1;background:#C98F3C;color:#fff;font-size:14px;padding:5px 7px;border-radius:5px 0 5px 0}.meta span+span::before{margin:0 8px}.said{border-radius:20px;padding:11px 18px}}
+.go a:first-child,.start>li::before{background:#E04E00;border-color:#E04E00}.go a{background:#fff;border-color:#D9DBDE}
+section{background:#fff;border-radius:12px;padding:32px 40px 36px;margin-top:16px}
+#caps{margin-top:36px}
+.caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px;margin-top:22px}
+.caps li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 20px;align-items:center}
+.cv{width:78px;height:106px;border-radius:5px;display:grid;place-items:center;color:#fff;box-shadow:0 7px 16px #00000026;position:relative;overflow:hidden}
+.cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#00000024}
+.cv .ic{width:36px;height:36px}
+footer{margin-top:32px}
+@media(max-width:700px){section{padding:22px 18px 26px;border-radius:10px}.wrap{padding-left:14px;padding-right:14px}.caps{grid-template-columns:minmax(0,1fr);gap:22px}.caps li{grid-template-columns:62px minmax(0,1fr);gap:0 16px}.cv{width:62px;height:84px}.cv .ic{width:30px;height:30px}}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap bar"><a href="https://huangjin.online/">huangjin.online</a><nav><a href="https://github.com/jinhuang712/fanqie-cli">GitHub</a></nav></div>
 <header class="wrap intro"><div class="id"><svg class="logo" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" fill="#fff"/><path d="M32 19.8C42.575 14.599999999999998 55.5 21.4 55.5 38.0C55.5 51.4 44.22 57 32 57C19.78 57 8.5 51.4 8.5 38.0C8.5 21.4 21.424999999999997 14.599999999999998 32 19.8Z" fill="#E5391B"/><path d="M32 20L32.00 7.80M32 20L21.43 13.90M32 20L21.43 26.10M32 20L32.00 32.20M32 20L42.57 26.10M32 20L42.57 13.90" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M32 20L32.00 8.80M32 20L22.30 14.40M32 20L22.30 25.60M32 20L32.00 31.20M32 20L41.70 25.60M32 20L41.70 14.40" stroke="#1E8F4E" stroke-width="3.9" stroke-linecap="round" fill="none"/></svg><h1>fanqie-cli</h1></div>
-<p class="lead">让 agent 替你逛番茄小说：查榜单、比简介、读正文。</p>
-<p class="facts"><span>非官方，仅供个人学习</span><span>在 macOS 上测试</span><span>AGPL-3.0</span></p></header><div class="wrap"><p class="said">男频西方奇幻的榜单上现在有哪些书？</p><div class="board"><header><h2>男频阅读榜 · 西方奇幻</h2><code class="cmd">fanqie rank --category 西方奇幻</code></header><ol class="rank"><li><b class="n">01</b><svg class="cover" viewBox="0 0 112 156" role="img" aria-label="《示例书名甲》的封面"><path fill="#1B2350" d="M0 0h112v156H0z"/><path fill="#2C3A7D" d="M0 104L30 78L56 100L84 70L112 96V156H0z"/><path fill="#131938" d="M0 128L38 104L70 124L112 108V156H0z"/><circle cx="16" cy="18" r="1.6" fill="#FFE2A8"/><circle cx="40" cy="34" r="1" fill="#FFE2A8"/><circle cx="24" cy="52" r="1.2" fill="#FFE2A8"/><circle cx="58" cy="16" r="1.2" fill="#FFE2A8"/><circle cx="12" cy="84" r="1" fill="#FFE2A8"/><path fill="none" stroke="#FF8A3D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M20 104L38 118L20 132"/><path stroke="#FFD08A" stroke-width="7" stroke-linecap="round" d="M46 133H66"/><g font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif" font-weight="700" font-size="21" fill="#fff" text-anchor="middle"><text x="90" y="32">示</text><text x="90" y="57">例</text><text x="90" y="82">甲</text></g></svg><div><h3>示例书名甲</h3><p class="by">示例作者甲</p><p class="blurb">这里是简介。每本书都直接带简介，agent 不用逐本再查一次。</p><p class="meta"><span>连载</span><span>62 万字</span><span>27.8 万人在读</span></p></div></li><li><b class="n">02</b><svg class="cover" viewBox="0 0 112 156" role="img" aria-label="《示例书名乙》的封面"><path fill="#7A1E12" d="M0 0h112v156H0z"/><path fill="#A62F18" d="M0 0h112v70L0 118z"/><circle cx="44" cy="62" r="32" fill="#FFC56B"/><path fill="#3A0D08" d="M44 58C36 46 22 40 4 42C12 50 14 58 14 66C20 62 25 63 28 70C32 66 37 67 40 76L38 92L44 104L50 92L48 76C51 67 56 66 60 70C63 63 68 62 74 66C74 58 76 50 84 42C66 40 52 46 44 58Z"/><path fill="#3A0D08" d="M40 60L37 48L44 52L51 48L48 60Z"/><path fill="#4E130B" d="M0 132L26 116L52 134L80 120L112 136V156H0z"/><g font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif" font-weight="700" font-size="21" fill="#fff" text-anchor="middle"><text x="94" y="34">示</text><text x="94" y="59">例</text><text x="94" y="84">乙</text></g></svg><div><h3>示例书名乙</h3><p class="by">示例作者乙</p><p class="blurb">这里是简介。每本书都直接带简介，agent 不用逐本再查一次。</p><p class="meta"><span>完结</span><span>118 万字</span><span>18.2 万人在读</span></p></div></li><li><b class="n">03</b><svg class="cover" viewBox="0 0 112 156" role="img" aria-label="《示例书名丙》的封面"><path fill="#24452F" d="M0 0h112v156H0z"/><circle cx="34" cy="34" r="15" fill="#E9F0C9"/><path fill="#16301F" d="M8 156V84H16V76H24V84H30V62H36V52H42V62H48V84H54V76H62V84H70V156Z"/><path fill="#FFC56B" d="M37 70h5v9h-5zM16 94h5v8h-5zM57 94h5v8h-5z"/><path fill="#F0461F" d="M39 116C52 109 66 117 66 132C66 145 54 152 39 152C24 152 12 145 12 132C12 117 26 109 39 116Z"/><path stroke="#6CC04A" stroke-width="4.500" stroke-linecap="round" d="M39 118V107M39 118L29 113M39 118L49 113M39 118L31 125M39 118L47 125"/><g font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif" font-weight="700" font-size="20" fill="#fff" text-anchor="middle"><text x="91" y="32">示</text><text x="91" y="56">例</text><text x="91" y="80">丙</text></g></svg><div><h3>示例书名丙</h3><p class="by">示例作者丙</p><p class="blurb">这里是简介。每本书都直接带简介，agent 不用逐本再查一次。</p><p class="meta"><span>连载</span><span>45 万字</span><span>13.6 万人在读</span></p></div></li></ol></div><p class="cap">示例，书名、作者和数字都是占位的。agent 收到的是同样内容的文字，每次 10 本。</p></div></div>
+<p class="lead">让 AI 帮你逛番茄小说。查榜单、挑书、读正文，说一句话就行。</p>
+<p class="facts"><span>非官方，仅供个人学习</span><span>macOS</span><span>免费开源</span></p></header><div class="wrap"><p class="go"><a href="#start">开始使用</a><a href="https://github.com/jinhuang712/fanqie-cli">查看源码</a></p></div></div>
 <main class="wrap">
-<section><h2>还可以这样说</h2>
-<ol class="trip"><li><span class="q">找几本秦始皇穿越的小说，比较一下简介</span><div><code class="cmd">fanqie search 秦始皇 穿越</code><span class="r">结果直接带简介，不用逐本再查</span></div></li><li><span class="q">有没有一百到两百万字、已经完结的？</span><div><code class="cmd">fanqie library --status finished --words 100-200</code><span class="r">按分类、状态和字数筛选</span></div></li><li><span class="q">读这本书的前三章，分析开篇的节奏</span><div><code class="cmd">fanqie read &lt;书id&gt; 1-3</code><span class="r">返回完整正文，一次最多 20 章</span></div></li></ol>
+<section id="caps"><h2>能做什么</h2>
+<ul class="caps"><li><span class="cv" style="background:#E4502A"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20V10"/></svg></span><div><h3>查榜单</h3><p>男频和女频，阅读榜和新书榜，每个分类看到前 100 名，名次升降也有。</p></div></li><li><span class="cv" style="background:#2B4C9B"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13a6.500 6.500 0 0 0 0-13zM15.300 15.300L20 20"/></svg></span><div><h3>搜书</h3><p>用关键词找书，按相关、最新或最热排序，结果直接带简介。</p></div></li><li><span class="cv" style="background:#2E7D5B"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.500h7M17 7.500h3M4 16.500h2M12 16.500h8M14 5.500a2 2 0 1 0 0 4a2 2 0 0 0 0-4zM9 14.500a2 2 0 1 0 0 4a2 2 0 0 0 0-4z"/></svg></span><div><h3>按条件挑书</h3><p>按分类、字数、连载或完结筛选，适合还没想好看什么的时候。</p></div></li><li><span class="cv" style="background:#8A4B9E"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8.500 8.500h7M8.500 12h7M8.500 15.500h4"/></svg></span><div><h3>看详情</h3><p>简介、作者、字数、阅读量、最新章节和完整目录。</p></div></li><li><span class="cv" style="background:#C98F3C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-1.600-4.600-2-8-2v13c3.400 0 6 .4 8 2c2-1.600 4.600-2 8-2V5c-3.400 0-6 .4-8 2zM12 7v13"/></svg></span><div><h3>读正文</h3><p>一次最多 20 章，文字正常显示。实测 190 章，没有一个乱码。</p></div></li><li><span class="cv" style="background:#3B4250"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500H14zM18.500 18.500H20V20h-1.500zM20 14v1M14 20h1"/></svg></span><div><h3>用你自己的会员</h3><p>扫码登录后，能读你的账号本来就能读的章节。</p></div></li></ul>
 </section>
-<section><h2>读到的是正常的字</h2>
-<div class="read"><div class="leaf"><h3>第 1 章 示例标题</h3><p>这里是正文的第一段，每个字都已经还原。</p><p>这里是第二段，一段占一行。</p><p>读多章时，章与章之间空一行。</p></div><div><p class="big">0 个乱码</p><p>实测 19 本书的前 10 章，共 190 章。</p><p>番茄把网页里的常用字换成了自己的编码，直接抓取只有乱码。fanqie-cli 按字形逐个还原。还原不了时会报错，不会把乱码交给 agent。</p></div></div>
+<section id="use"><h2>可以用来</h2>
+<ul><li><strong>挑书。</strong>让 AI 比较几十本书的简介，留下合你口味的。</li><li><strong>看风向。</strong>整理一个分类的榜单，看看现在流行什么题材。</li><li><strong>学写作。</strong>分析一本书的前几章，看它怎么开篇、怎么控制节奏。</li></ul>
 </section>
-<section><h2>安装</h2>
-<figure class="code"><div class="cb"><pre tabindex="0" class=w><code>curl -fsSL https://raw.githubusercontent.com/jinhuang712/fanqie-cli/main/install.sh | bash</code></pre><button class="copy" type="button">复制</button></div></figure>
-<p class="cap">会一并装好 Claude Code skill，agent 知道什么时候用、怎么用。需要 bun 1.4 以上，不用 sudo，不改 shell 配置。扫码登录和按最新、最热排序的搜索需要 Chrome 或 Edge。</p>
+<section id="start"><h2>怎么开始</h2>
+<ol class="start"><li><div><h3>安装</h3><p>在终端运行这一行，会连同 Claude Code 用的 skill 一起装好。需要 bun 1.4 以上。</p><figure class="code"><div class="cb"><pre tabindex="0" class=w><code>curl -fsSL https://raw.githubusercontent.com/jinhuang712/fanqie-cli/main/install.sh | bash</code></pre><button class="copy" type="button">复制</button></div></figure></div></li><li><div><h3>说你想看什么</h3><p>比如「西方奇幻的榜单上现在有哪些书」。</p></div></li><li><div><h3>需要时再扫码</h3><p>查榜单、搜书和读前 10 章左右都不用登录。读会员章节时，用番茄小说 APP 扫码。</p></div></li></ol>
 </section>
-<section><h2>输出给 agent 看</h2>
-<p>每个值都带字段名，不用猜。需要交给脚本时，加 <code>--json</code>。</p>
-<div class="two"><figure class="code"><figcaption>榜单里的一本书（示例，省略了几个字段）</figcaption><div class="cb"><pre tabindex="0"><code>- 名次: 1
-  书id: 7000000000000000004
-  书名: 示例书名甲
-  作者: 示例作者甲
-  状态: 连载
-  字数: 620000
-  阅读量: 278000
-  简介: |
-    这里是简介第一行……</code></pre></div></figure><div><h3>退出码说明出错的原因</h3><ul class="codes"><li><b>0</b><span>成功，包括没有结果</span></li><li><b>1</b><span>用法错误</span></li><li><b>2</b><span>网络失败或缺少浏览器</span></li><li><b>3</b><span>书、章节或分类不存在</span></li><li><b>4</b><span>需要登录或开通会员</span></li></ul></div></div>
-</section>
-<section><h2>使用前请知道</h2>
+<section id="know"><h2>使用前请知道</h2>
 <aside class="note"><strong>这是非官方项目</strong>，与字节跳动、番茄小说没有任何关系，也未获得它们的认可。小说内容属于作者和平台，这个工具仅供个人学习和研究：不要批量抓取整本书，不要再分发原文，不要用于商业用途。请先阅读番茄小说的用户协议，后果自负。</aside>
-<ul><li>它不绕过登录和付费。前 10 章左右之外的章节，需要你的账号开通 SVIP。</li><li>数据直接来自番茄小说官方站点，不经过第三方服务器。读过的章节在本机缓存 7 天。</li><li>没有书评和段评，部分出版书读不了。</li><li>番茄换新字形时，macOS 上会用系统的文字识别补认，约 10% 可能认错，并给出提示。</li><li>只在 macOS 上测试过。</li></ul>
+<ul><li>它不绕过登录和付费。前 10 章左右之外的章节，需要你的账号开通 SVIP。</li><li>数据直接来自番茄小说官方站点，不经过别的服务器。</li><li>没有书评和段评，部分出版书读不了。</li><li>番茄换新字体时，可能有少量字认错，工具会提示。</li><li>只在 macOS 上测试过。</li></ul>
 </section>
-<section><h2>文档</h2>
-<ul class=docs><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/INSTALL.md">安装、升级、卸载</a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/FEATURES.md">功能说明</a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/CLI.md">命令参考</a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/GOALS.md">测量方法与结果</a></li></ul>
+<section id="dev" class="dev"><h2>给 agent 和开发者</h2>
+<p>底层是一个命令行工具 <code>fanqie</code>，agent 通过它干活，你也可以在终端或脚本里直接用。</p>
+<ul class=docs><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/INSTALL.md">安装、升级、卸载</a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/CLI.md">命令参考</a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/FEATURES.md">功能说明</a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/skills/fanqie-cli/SKILL.md">agent 用的 skill</a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/GOALS.md">测量方法与结果</a></li><li><a href="https://github.com/jinhuang712/fanqie-cli/blob/main/CHANGELOG.md">版本记录</a></li></ul>
 </section>
 </main>
 <div class="wrap"><footer><span><a href="https://github.com/jinhuang712/fanqie-cli">github.com/jinhuang712/fanqie-cli</a></span><span>AGPL-3.0-or-later</span></footer></div>
